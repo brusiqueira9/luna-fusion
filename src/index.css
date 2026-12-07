@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-bg: #08090d;
+  --color-obsidian-sidebar: #0d0f15;
+  --color-obsidian-tile: #13161f;
+  --color-obsidian-hover: #1a1e2a;
+  --color-obsidian-elevated: #161923;
+  --color-ivory-lit: #f2ede4;
+  --color-ink-dark: #11131a;
+}
+
+@layer base {
+  :host,
+  :root,
+  html,
+  body,
+  #root,
+  .luna-fusion-root {
+    --font-display: "Outfit", "Manrope", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", "Manrope", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    min-height: 100%;
+    background-color: #08090d;
+    color: #ece8df;
+    font-family: var(--font-sans);
+    letter-spacing: 0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f2ede4;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232837;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #32394e;
+}
+
+/* Custom architectural range slider (zero neon, pure tonal) */
+input[type="range"].luna-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].luna-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #1f2433;
+}
+
+input[type="range"].luna-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #f2ede4;
+  margin-top: -6px;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].luna-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].luna-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #1f2433;
+}
+
+input[type="range"].luna-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: none;
+  background: #f2ede4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tactile-surface {
+    transform: none !important;
+  }
+}
+
+@layer components {
+  /* Tactile architectural surface with pointer-tracked specular rim-light */
+  .tactile-surface {
+    --mx: 50%;
+    --my: 0%;
+    --rim-opacity: 0;
+    --rim-color: rgba(242, 237, 228, 0.24);
+    position: relative;
+    border: 1px solid rgba(242, 237, 228, 0.085);
+    box-shadow:
+      inset 0 1px 0 rgba(242, 237, 228, 0.055),
+      0 12px 32px -16px rgba(0, 0, 0, 0.72);
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tactile-surface::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx) var(--my),
+      var(--rim-color),
+      transparent 68%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: var(--rim-opacity);
+    transition: opacity 220ms ease-out;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .tactile-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(242, 237, 228, 0.045),
+      transparent 65%
+    );
+    opacity: var(--rim-opacity);
+    transition: opacity 220ms ease-out;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .tactile-surface:hover {
+    border-color: rgba(242, 237, 228, 0.14);
+  }
+
+  .discreet-mode .tactile-surface::before,
+  .discreet-mode .tactile-surface::after,
+  [data-discreto="true"] .tactile-surface::before,
+  [data-discreto="true"] .tactile-surface::after {
+    opacity: 0 !important;
+  }
+
+  /* Subtle architectural glass strictly for layered overlays (modals, drawer, poster controls) */
+  .glass-overlay {
+    background: rgba(15, 18, 26, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-poster-control {
+    background: rgba(19, 22, 31, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+@keyframes colon-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+.animate-colon {
+  animation: colon-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes rain-drop {
+  0% {
+    transform: translateY(-1px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(3.5px);
+    opacity: 0;
+  }
+}
+
+.animate-rain-1 {
+  animation: rain-drop 1.4s ease-in infinite;
+}
+.animate-rain-2 {
+  animation: rain-drop 1.4s ease-in 0.45s infinite;
+}
+.animate-rain-3 {
+  animation: rain-drop 1.4s ease-in 0.9s infinite;
+}
+
+@keyframes spectrum-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* O rosto identifica a Luna no cabecalho; o nucleo ocupa o palco de voz. */
+button.rosto-luna-identidade {
+  width: 60px;
+  height: 48px;
+  border-radius: 14px;
+  background: #1b1e28;
+  color: #f2ede4;
+}
+button.rosto-luna-identidade .visor-luna {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.24);
+}
+@media (hover: hover) {
+  button.rosto-luna-identidade:hover { background: #252936; }
+}
+
+@media (min-width: 1024px) {
+  .lateral-luna {
+    padding-block: clamp(12px, 2vh, 24px);
+    justify-content: flex-start;
+    gap: clamp(12px, 2vh, 22px);
+  }
+  .lateral-residencia { display: grid; gap: clamp(8px, 1.6vh, 18px); }
+  .lateral-residencia > * { margin-block: 0; }
+  .lateral-luna > section { margin-block-start: auto; flex-shrink: 0; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .lateral-luna { padding-block: 10px; gap: 10px; }
+  .lateral-residencia { gap: 8px; }
+  .lateral-relogio { font-size: 58px; }
+  .lateral-data { margin-top: 4px; }
+  .lateral-clima, .lateral-luna > section { padding-block: 10px; }
+  .lateral-curva { height: 32px; }
+}
+
+/* Sliders do modal de luz (estilo tablet/kiosk) */
+input[type="range"].luna-luz-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+input[type="range"].luna-luz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #f2ede4;
+  border: 2px solid #11141d;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms ease;
+}
+
+input[type="range"].luna-luz-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+input[type="range"].luna-luz-slider::-moz-range-track {
+  background: transparent;
+  border: none;
+  height: 14px;
+  border-radius: 999px;
+}
+
+input[type="range"].luna-luz-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #f2ede4;
+  border: 2px solid #11141d;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms ease;
+}
+
+input[type="range"].luna-luz-slider:hover::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
+.luna-luz-slider-hue {
+  background: linear-gradient(
+    90deg,
+    #ff3b30,
+    #ffcc00,
+    #34c759,
+    #5ac8fa,
+    #007aff,
+    #af52de,
+    #ff2d55,
+    #ff3b30
+  );
+}
+
+.luna-luz-slider-kelvin {
+  background: linear-gradient(90deg, #ffab5e 0%, #fff2df 55%, #cce4ff 100%);
+}
+
+.luna-luz-slider-sat {
+  background: rgba(255, 255, 255, 0.16);
+}

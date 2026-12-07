@@ -1,0 +1,344 @@
+@import "../index.css";
+@import "../kiosk/rosto-luna.css";
+
+/* Offline Home Assistant font fallbacks (only fetched if Google Fonts are unavailable) */
+@font-face {
+  font-family: "Manrope Local";
+  src: url("/luna-painel/manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono Local";
+  src: url("/luna-painel/jetbrains-mono.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #07080b;
+  color: #ece8df;
+  --font-display: "Outfit", "Manrope Local", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Manrope Local", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Local", ui-monospace, SFMono-Regular, monospace;
+}
+
+.luna-vertical-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: 1120px;
+  margin-inline: auto;
+  z-index: 10;
+  transition: background-color 280ms ease;
+}
+
+.luna-vertical-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+
+.luna-vertical-band {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Precision architectural surface (single elevation, matte obsidian) */
+.v-surface {
+  background-color: rgba(14, 17, 25, 0.88);
+  border: 1px solid rgba(242, 237, 228, 0.085);
+}
+
+/* StandBy editorial clock scale */
+.v-clock {
+  font-size: clamp(54px, 5.2vh, 84px);
+}
+
+.v-clock-compact {
+  font-size: clamp(44px, 4.1vh, 66px);
+}
+
+@keyframes luna-colon-pulse {
+  0%,
+  49% {
+    opacity: 0.48;
+  }
+  50%,
+  100% {
+    opacity: 0.16;
+  }
+}
+
+.animate-colon {
+  animation: luna-colon-pulse 2s steps(1, end) infinite;
+}
+
+/* Protagonist Luna Face Visor */
+.v-visor-stage {
+  min-height: clamp(104px, 12.2vh, 172px);
+  height: 100%;
+  padding: 10px 14px;
+  transition: background 280ms ease, box-shadow 280ms ease;
+}
+
+button.v-luna-hero-face {
+  display: grid;
+  place-items: center;
+  width: min(100%, 210px);
+  height: clamp(82px, 9.6vh, 138px);
+  background: transparent;
+  color: #f4f0e7;
+  filter: drop-shadow(0 0 18px rgba(242, 237, 228, 0.14));
+}
+
+button.v-luna-hero-face .visor-luna {
+  width: 100%;
+  height: 100%;
+  max-width: 196px;
+}
+
+.v-comp-chart {
+  width: 100%;
+  height: clamp(42px, 4.4vh, 68px);
+  display: block;
+}
+
+.v-card-pad {
+  padding: 16px;
+}
+
+.v-scene-card {
+  padding: 12px 14px;
+}
+
+.v-scene-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.v-resume-card {
+  min-height: 78px;
+  padding: 10px 13px;
+}
+
+.v-dock-card {
+  padding: 11px 13px;
+  gap: 8px;
+}
+
+.v-dock-icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* Portrait full-height zero-scroll layout (1080x1920, 864x1536, 720x1280) */
+@media (min-height: 1140px) and (min-width: 620px) {
+  .luna-vertical-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .luna-vertical-deck {
+    height: 100%;
+    grid-template-rows:
+      auto
+      minmax(0, 1.04fr)
+      minmax(0, 0.92fr)
+      minmax(0, 1.12fr)
+      minmax(0, 0.98fr)
+      auto;
+    padding: clamp(14px, 1.4vh, 22px) clamp(16px, 2vw, 24px);
+    gap: clamp(12px, 1.15vh, 18px);
+  }
+
+  /* Dynamic contextual emphasis when Cinema is actively playing */
+  .luna-vertical-shell[data-cinema-playing="true"] .luna-vertical-deck {
+    grid-template-rows:
+      auto
+      minmax(0, 0.96fr)
+      minmax(0, 0.86fr)
+      minmax(0, 1.32fr)
+      minmax(0, 0.92fr)
+      auto;
+  }
+
+  /* Dynamic contextual emphasis when Luna Conversation Stage is active */
+  .luna-vertical-shell[data-voz-ativa="true"] .luna-vertical-deck {
+    grid-template-rows:
+      auto
+      minmax(0, 1.24fr)
+      minmax(0, 0.86fr)
+      minmax(0, 1.04fr)
+      minmax(0, 0.92fr)
+      auto;
+  }
+}
+
+/* Native 1080x1920 vertical monitor monumental scaling */
+@media (min-height: 1500px) and (min-width: 900px) {
+  .v-clock {
+    font-size: clamp(78px, 5.8vh, 108px);
+  }
+
+  .v-clock-compact {
+    font-size: clamp(58px, 4.4vh, 78px);
+  }
+
+  .v-card-pad {
+    padding: 20px 22px;
+  }
+
+  button.v-luna-hero-face {
+    width: min(100%, 248px);
+    height: clamp(114px, 10.6vh, 162px);
+  }
+
+  button.v-luna-hero-face .visor-luna {
+    max-width: 236px;
+  }
+
+  .v-comp-chart {
+    height: clamp(58px, 4.8vh, 84px);
+  }
+}
+
+/* 720x1280 CSS (1080x1920 at 150% Windows DPI scale) */
+@media (max-height: 1360px) and (min-height: 1140px) and (min-width: 620px) {
+  .luna-vertical-deck {
+    padding: 12px 16px;
+    gap: 11px;
+  }
+
+  .v-clock {
+    font-size: 52px;
+  }
+
+  .v-clock-compact {
+    font-size: 42px;
+  }
+
+  .v-visor-stage {
+    min-height: 102px;
+    padding: 6px 10px;
+  }
+
+  button.v-luna-hero-face {
+    height: 82px;
+  }
+
+  .v-comp-chart {
+    height: 40px;
+  }
+
+  .v-card-pad {
+    padding: 13px 14px;
+  }
+
+  .v-scene-card {
+    padding: 10px 12px;
+  }
+
+  .v-scene-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .v-resume-card {
+    min-height: 68px;
+    padding: 8px 11px;
+  }
+
+  .v-dock-card {
+    padding: 9px 11px;
+    gap: 5px;
+  }
+
+  .v-dock-icon {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* Safe scrollable fallback for shorter desktop previews or narrow screens */
+@media (max-height: 1139px), (max-width: 619px) {
+  .luna-vertical-shell {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .luna-vertical-deck {
+    grid-template-rows: auto;
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .v-visor-stage {
+    min-height: 120px;
+  }
+
+  .v-scene-card {
+    min-height: 92px;
+  }
+
+  .v-dimmer-card {
+    min-height: 196px;
+  }
+
+  .v-cinema-hero {
+    min-height: 220px;
+  }
+
+  .v-comp-card {
+    min-height: 186px;
+  }
+}
+
+/* ============================================================================
+ * Modo Discreto / Madrugada (True OLED Nightstand Mode)
+ * ============================================================================ */
+.luna-vertical-shell[data-discreto="true"] {
+  background-color: #020203;
+}
+
+.luna-vertical-shell[data-discreto="true"] .v-surface {
+  background-color: rgba(8, 9, 13, 0.94);
+  border-color: rgba(242, 237, 228, 0.05);
+}
+
+.luna-vertical-shell[data-discreto="true"] .luna-vertical-deck {
+  opacity: 0.62;
+  filter: saturate(0.68) contrast(0.96);
+}
+
+.luna-vertical-shell[data-discreto="true"] button.v-luna-hero-face {
+  color: #cfc6b6;
+  filter: none;
+}
+
+.luna-vertical-shell[data-discreto="true"] .tactile-surface::before,
+.luna-vertical-shell[data-discreto="true"] .tactile-surface::after {
+  opacity: 0 !important;
+}
+
+/* Wake luminance smoothly on interaction, focus, or active voice */
+.luna-vertical-shell[data-discreto="true"]:hover .luna-vertical-deck,
+.luna-vertical-shell[data-discreto="true"]:focus-within .luna-vertical-deck,
+.luna-vertical-shell[data-discreto="true"][data-voz-ativa="true"] .luna-vertical-deck {
+  opacity: 0.96;
+  filter: saturate(0.95) contrast(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luna-vertical-deck,
+  .animate-colon {
+    transition: none;
+    animation: none;
+  }
+}

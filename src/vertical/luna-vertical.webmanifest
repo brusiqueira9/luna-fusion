@@ -1,0 +1,39 @@
+{
+  "id": "/luna-painel/vertical/",
+  "name": "Luna Vertical",
+  "short_name": "Luna",
+  "description": "Cockpit vertical dedicado da Luna para segundo monitor 15,6 polegadas em retrato.",
+  "start_url": "/luna-painel/vertical/index.html",
+  "scope": "/luna-painel/vertical/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/luna-painel/identidade/favicons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/luna-painel/identidade/app-icons/luna-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/luna-painel/identidade/app-icons/luna-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/luna-painel/identidade/app-icons/luna-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
